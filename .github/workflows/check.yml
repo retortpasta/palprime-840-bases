@@ -1,0 +1,11 @@
+name: Verify the 840 bases
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 verify.py
+      - run: c++ -O3 -std=c++17 count.cpp -o count && ./count > recount.txt && diff -u bases.txt recount.txt

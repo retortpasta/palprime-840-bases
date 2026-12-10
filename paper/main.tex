@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\title{A Decimal Prime Palindromic\\ in 840 Bases}
+\author{Prepared for Yusuke Saito with OpenAI Codex}
+\date{10 December 2026 \quad $\cdot$ \quad Unrefereed computational note}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a 19-digit decimal palindromic prime with exactly 840 palindromic
+integer bases under the convention used in Prime Puzzles 808. It improves
+the 227-base example reported in Prime Puzzles 1288. An exact prime
+certificate, an exhaustive base counter and the complete base list
+make the comparison reproducible. We do not claim a global optimum.
+\end{abstract}
+
+\section{Result and primality}
+The number $p=1042014855584102401$ reads the same in reverse.
+The count considers $2\le b\le p-2$, so it includes decimal but excludes
+the trivial two-digit palindrome in base $p-1$ and all one-digit bases.
+The factorization
+\[
+ p-1=2^{11}3^3 5^2\cdot7\cdot11\cdot13\cdot17\cdot37\cdot59\cdot103\cdot197
+\]
+has only prime factors by trial division. With $a=47$ the checker verifies
+$a^{p-1}\equiv1\pmod p$ and
+$\gcd(a^{(p-1)/q}-1,p)=1$ for each distinct prime factor $q$ of $p-1$.
+For each prime divisor $r$ of $p$ the order of $a\bmod r$ is therefore
+exactly $p-1$. Indeed every proper divisor of $p-1$ divides $(p-1)/q$
+for some such $q$. Hence $p-1$ divides $r-1$, and $r\ge p$, proving
+$p$ prime.
+
+\section{Exact base count}
+An even-length palindrome in base $b$ is a multiple of $b+1$:
+evaluate its digit polynomial at $-1$ and reflected terms cancel.
+For our prime this excludes all two-digit bases in the interval,
+and hence all $b>\lfloor\sqrt p\rfloor$. We enumerate the remaining
+bases. For a three-digit expansion the first and last digit alone
+decide palindromicity; for a longer expansion we compare all digits.
+The exhaustive counter finds 839 three-digit cases and the decimal
+case, with 19 digits. The independent witness checker verifies the
+base list directly using divisors for the leading digit 1.
+\newpage
+Specifically, an expansion $[1,c,1]_b$ occurs exactly when $b$ divides
+$p-1$ and $0\le (p-1)/b-b<b$. Enumeration of the known divisors gives
+836 such bases. The remaining three-digit forms are
+\begin{center}
+\begin{tabular}{rr}
+\toprule Base $b$ & Digits from most to least significant\\\midrule
+1,536,595 & $[441321,\,758269,\,441321]$\\
+1,646,520 & $[384361,\,838157,\,384361]$\\
+53,146,627 & $[368,\,48456843,\,368]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their digits and the base-10 palindrome may also be verified by
+ordinary repeated division. These count and witness computations use
+integer arithmetic; the full counter corrects its initial square-root
+estimate by exact comparisons.
+
+\section{How the example was found}
+The puzzle asks for decimal palindromic primes that remain palindromic
+in many bases [1]. Its 2026 follow-up reports van Dorst's 227-base
+example and a search using the class $p\equiv1\pmod {720720}$ [2,3].
+This biases $p-1$ toward many divisors that can support the leading
+digit 1. We use the same class, searching longer decimal palindromes.
+Each unknown decimal digit contributes a fixed multiple of a pair of
+mirrored powers of ten, or a single power for the middle digit. Split
+these contributions into two independent blocks. Index one by its
+residue modulo 720720, then pair every assignment of the other with
+its complementary residues. This discovers candidates without
+scanning all 19-digit palindromes one at a time. The divisor-window
+score used during discovery is a lower bound, not the exact count.
+
+\textbf{Reproduction.} The standard-library verifier
+\texttt{python3 verify.py} checks primality and all 840 distinct
+witnesses. The supplied \texttt{count.cpp} exhausts the possible bases,
+reproducing the same list in ascending order. The optional
+\texttt{discover.py} regenerates the candidate search with SymPy.
+
+\textbf{Disclosure.} OpenAI Codex assisted with mathematics, code,
+verification and writing. This is an unrefereed computational note.
+No claim of confirmed priority, independent outside replication, or
+global optimality is made.
+
+\small
+\textbf{Sources.} [1] C. Rivera (ed.), \emph{Prime Puzzles 808},
+\url{https://www.primepuzzles.net/puzzles/puzz_808.htm}.
+[2] C. Rivera (ed.), \emph{Prime Puzzles 1288}, item 43,
+\url{https://www.primepuzzles.net/puzzles/puzz_1288.htm}.
+[3] B. van Dorst, \emph{Puzzle 808: A palindromic prime that stays a palindrome in many bases},
+\url{https://github.com/basvandorst/praime/blob/main/writeup/808.md}.
+\end{document}
